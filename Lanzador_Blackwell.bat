@@ -1,32 +1,37 @@
 @echo off
-title BLACKWELL SUBTITLER v1.1 - RTX 5070
+title BLACKWELL SUBTITLER v1.5 - AUTO-REPAIR RTX 5070
 color 0B
 
 echo ======================================================
 echo          SISTEMA DE SUBTITULADO IA - BLACKWELL
 echo ======================================================
-echo [1/3] Detectando Entorno Virtual...
+
+:check_venv
 if not exist "venv\Scripts\activate.bat" (
-    color 0C
-    echo [ERROR] No se encontro la carpeta 'venv'. 
-    echo Ejecuta 'python -m venv venv' primero.
-    pause
-    exit
+    color 0E
+    echo [!] Entorno virtual no detectado en el búnker.
+    echo [!] Iniciando reconstrucción de núcleos...
+    python -m venv venv
+    echo [!] Entorno creado. Activando...
+    call venv\Scripts\activate
+    echo [!] Instalando dependencias desde el Manifiesto Blackwell...
+    pip install -r requirements.txt
+    cls
+    color 0B
+    echo ======================================================
+    echo          SISTEMA DE SUBTITULADO IA - BLACKWELL
+    echo ======================================================
 )
 
-echo [2/3] Activando Núcleos CUDA...
+echo [1/2] Activando Entorno Virtual...
 call venv\Scripts\activate
 
-echo [3/3] Iniciando Interfaz Industrial...
-echo [INFO] Utilizando Arquitectura sm_120 (RTX 5070)
+echo [2/2] Iniciando Interfaz sm_120 (RTX 5070)...
 python auto_subtitulador.py
 
 if %ERRORLEVEL% NEQ 0 (
     color 0C
     echo.
-    echo [ALERTA] El programa se detuvo con un error.
+    echo [ALERTA] Fallo detectado en la ejecución.
     pause
 )
-
-echo [!] Sistema en reposo. Cerrando búnker...
-timeout /t 3

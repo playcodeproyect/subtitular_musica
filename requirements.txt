@@ -1,11 +1,7 @@
-# --- Motor de IA y Video ---
 openai-whisper
 setuptools-rust
 opencv-python
 numpy
-
-# --- Soporte Blackwell RTX 5070 (sm_120) ---
-# Nota: Se recomienda instalar manualmente con el index-url nightly para CUDA 12.8+
 --extra-index-url https://download.pytorch.org/whl/nightly/cu128
 torch
 torchvision
