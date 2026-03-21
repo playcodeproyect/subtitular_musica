@@ -1,47 +1,59 @@
 @echo off
-title BLACKWELL ENGINE - ONE-CLICK INSTALLER
-color 0B
+:: [NUEVO] Forzar que el script trabaje en su propia carpeta
 cd /d "%~dp0"
+title BLACKWELL SUBTITLER v2.1 - AUTO-REPAIR RTX 5070
+color 0B
 
 echo ======================================================
-echo          SISTEMA AUTOMATICO - RTX 5070 (sm_120)
+echo          SISTEMA DE SUBTITULADO IA - BLACKWELL
 echo ======================================================
 
-:: 1. Crear búnker si no existe
+:: [NUEVO] Verificación de Python para "tontos"
+python --version >nul 2>&1
+if %errorlevel% neq 0 (
+    color 0C
+    echo [ERROR] Python no esta instalado o no se encuentra en el PATH.
+    echo Por favor, instale Python 3.10 o superior.
+    pause
+    exit
+)
+
+:check_venv
 if not exist "venv\Scripts\activate.bat" (
     color 0E
-    echo [!] Configurando sistema por primera vez...
+    echo [!] Entorno virtual no detectado en el búnker.
+    echo [!] Iniciando reconstrucción de núcleos...
     python -m venv venv
+    if %errorlevel% neq 0 (
+        echo [ERROR] No se pudo crear la carpeta venv.
+        pause
+        exit
+    )
+    echo [!] Entorno creado. Activando...
     call venv\Scripts\activate
     
-    echo [!] INSTALANDO NUCLEOS NVIDIA (Esto tardara, son 2GB+)...
-    :: Aqui forzamos la version de 2026 para la Serie 50
+    echo [!] Instalando NUCLEOS NVIDIA (Torch + CUDA 12.8)...
+    :: Forzamos la descarga de los 2GB de la GPU
     pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
     
-    echo [!] Instalando complementos de video e interfaz...
+    echo [!] Instalando dependencias adicionales...
     pip install -r requirements.txt
     cls
     color 0B
+    echo ======================================================
+    echo          SISTEMA DE SUBTITULADO IA - BLACKWELL
+    echo ======================================================
 )
 
-:: 2. Activacion
+echo [1/2] Activando Entorno Virtual...
 call venv\Scripts\activate
 
-:: 3. Verificacion Automatica (El usuario no hace nada)
-python -c "import torch; exit(0 if torch.cuda.is_available() else 1)"
-if %errorlevel% neq 0 (
+echo [2/2] Iniciando Interfaz sm_120 (RTX 5070)...
+python auto_subtitulador.py
+
+if %ERRORLEVEL% NEQ 0 (
     color 0C
-    echo ======================================================
-    echo [ERROR CRITICO] La tarjeta RTX 5070 no fue detectada.
-    echo El sistema se instalo en modo CPU por error.
-    echo ======================================================
-    echo Intentando reparacion automatica...
-    pip uninstall torch torchvision torchaudio -y
-    pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+    echo.
+    echo [ALERTA] Fallo detectado en la ejecución.
     pause
 )
-
-echo [OK] Nucleos Blackwell sm_120 detectados y activos.
-echo [OK] Iniciando programa...
-python auto_subtitulador.py
-pause
