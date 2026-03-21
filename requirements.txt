@@ -1,8 +1,19 @@
+# ==== BLACKWELL SUBTITLER REQUIREMENTS v1.5 ====
+--extra-index-url https://download.pytorch.org/whl/nightly/cu128
+
+# Motor de IA
 openai-whisper
 setuptools-rust
+
+# Procesamiento de Video
 opencv-python
 numpy
---extra-index-url https://download.pytorch.org/whl/nightly/cu128
+
+# Interfaz y Gráficos
+customtkinter
+Pillow
+
+# Núcleos de Hardware (sm_120)
 torch
 torchvision
 torchaudio
